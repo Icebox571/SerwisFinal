@@ -1,0 +1,143 @@
+﻿<Window x:Class="SerwisFinal.ServiceOrderEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:SerwisFinal"
+        mc:Ignorable="d"
+        Title="Dodaj nowe zlecenie serwisowe" Height="900" Width="1100"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        WindowStartupLocation="CenterScreen" MouseDown="Window_MouseDown">
+
+    <Border Background="#1e2a3b" CornerRadius="12">
+        <Grid Margin="30">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <DockPanel Grid.Row="0" Margin="0,0,0,25">
+                <Button x:Name="btnClose" Style="{StaticResource ModalCloseButton}" DockPanel.Dock="Right" Click="btnClose_Click"/>
+                <StackPanel>
+                    <TextBlock x:Name="lblWindowTitle" Text="Dodaj nowe zlecenie serwisowe" Foreground="White" FontSize="24" FontWeight="Bold"/>
+                </StackPanel>
+            </DockPanel>
+
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="20"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Style="{StaticResource FormLabel}" Text="Numer zlecenia"/>
+                        <Grid Margin="0,0,0,20">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="txtOrderNumber" IsReadOnly="True" Background="#1a202c" Margin="0,0,10,0"/>
+                            <TextBlock x:Name="lblSelectedClientID" Grid.Column="1" VerticalAlignment="Center" FontWeight="SemiBold" Foreground="#dca106" Visibility="Collapsed"/>
+                        </Grid>
+
+                        <TextBlock Style="{StaticResource FormLabel}" Text="Klient"/>
+                        <Grid Margin="0,0,0,20">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="txtSelectedClient" IsReadOnly="True" Text="Nie wybrano klienta..."/>
+                            <Button x:Name="btnSelectClient" Grid.Column="1" Style="{StaticResource HeaderButton}" Margin="10,0,0,0" Content="Wybierz..."/>
+                            <Button x:Name="btnAddNewClient" Grid.Column="2" Style="{StaticResource AddDeviceButton}" Margin="10,0,0,0" Content="Dodaj nowego"/>
+                        </Grid>
+
+                        <TextBlock Style="{StaticResource FormLabel}" Text="Model Urządzenia"/>
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="txtSelectedDeviceModel" IsReadOnly="True" Text="Nie wybrano modelu..."/>
+                            <Button x:Name="btnSelectDeviceModel" Grid.Column="1" Style="{StaticResource HeaderButton}" Margin="10,0,0,0" Content="Wybierz..."/>
+                            <Button x:Name="btnAddNewDeviceModel" Grid.Column="2" Style="{StaticResource AddDeviceButton}" Margin="10,0,0,0" Content="Dodaj nowy"/>
+                        </Grid>
+                        <TextBlock Style="{StaticResource FormLabel}" Text="Kod producenta (opcjonalnie)"/>
+                        <TextBox x:Name="txtManufacturerCode" Margin="0,0,0,20"/>
+
+                        <TextBlock Style="{StaticResource FormLabel}" Text="Opis problemu"/>
+                        <TextBox x:Name="txtProblemDescription" Height="150" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" Margin="0,0,0,20"/>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="10"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Style="{StaticResource FormLabel}" Text="Przybliżony koszt (PLN)"/>
+                                <TextBox x:Name="txtCost"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Style="{StaticResource FormLabel}" Text="Maks. koszt (PLN)"/>
+                                <TextBox x:Name="txtMaxCost"/>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Style="{StaticResource SectionHeader}" Text="Status i Notatki"/>
+                        <Grid Margin="0,0,0,20">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="10"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Style="{StaticResource FormLabel}" Text="Status"/>
+                                <ComboBox x:Name="cmbStatus"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Style="{StaticResource FormLabel}" Text="Priorytet uszkodzenia"/>
+                                <ComboBox x:Name="cmbPriority"/>
+                            </StackPanel>
+                        </Grid>
+                        <TextBlock Style="{StaticResource FormLabel}" Text="Technik"/>
+                        <ComboBox x:Name="cmbTechnician" Margin="0,0,0,20"/>
+                        <TextBlock Style="{StaticResource FormLabel}" Text="Notatki (widoczne tylko dla serwisu)"/>
+                        <TextBox x:Name="txtNotes" Height="150" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" Margin="0,0,0,20"/>
+                        <TextBlock Style="{StaticResource SectionHeader}" Text="Daty"/>
+                        <StackPanel Margin="0,0,0,10">
+                            <TextBlock Style="{StaticResource FormLabel}" Text="Data utworzenia"/>
+                            <DatePicker x:Name="dpDateCreated"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,0,10">
+                            <TextBlock Style="{StaticResource FormLabel}" Text="Szac. data ukończenia"/>
+                            <DatePicker x:Name="dpDateEstimated"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource FormLabel}" Text="Data ukończenia"/>
+                            <DatePicker x:Name="dpDateFinished"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+            </ScrollViewer>
+
+            <Grid Grid.Row="2" Margin="0,20,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0"/>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <Button x:Name="btnCancel" Style="{StaticResource SecondaryModalButton}" Margin="0,0,10,0" Content="Anuluj" Click="btnClose_Click" MinWidth="180" MinHeight="50"/>
+                    <Button x:Name="btnSave" Style="{StaticResource PrimaryModalButton}" Content="Dodaj zlecenie" Click="btnSave_Click" MinWidth="180" MinHeight="50"/>
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

@@ -1,0 +1,42 @@
+﻿<Window x:Class="SerwisFinal.DeviceModelEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:SerwisFinal"
+        mc:Ignorable="d"
+        Title="Edytuj Model Urządzenia" Height="450" Width="600"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        WindowStartupLocation="CenterScreen" MouseDown="Window_MouseDown">
+
+    <Border Background="#1e2a3b" CornerRadius="12" BorderBrush="#475569" BorderThickness="1">
+        <Grid Margin="30">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <DockPanel Grid.Row="0" Margin="0,0,0,25">
+                <Button x:Name="btnClose" Style="{StaticResource ModalCloseButton}" DockPanel.Dock="Right" Click="btnClose_Click"/>
+                <TextBlock x:Name="lblWindowTitle" Text="Dodaj nowy model" Foreground="White" FontSize="24" FontWeight="Bold"/>
+            </DockPanel>
+
+            <StackPanel Grid.Row="1" VerticalAlignment="Center">
+                <TextBlock Style="{StaticResource FormLabel}" Text="Nazwa modelu"/>
+                <TextBox x:Name="txtName" Margin="0,0,0,20"/>
+
+                <TextBlock Style="{StaticResource FormLabel}" Text="Kategoria"/>
+                <ComboBox x:Name="cmbCategory" Margin="0,0,0,20"/>
+
+                <TextBlock Style="{StaticResource FormLabel}" Text="Producent"/>
+                <ComboBox x:Name="cmbManufacturer"/>
+            </StackPanel>
+
+            <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+                <Button x:Name="btnCancel" Style="{StaticResource SecondaryModalButton}" Content="Anuluj" MinWidth="150" MinHeight="45" Click="btnClose_Click"/>
+                <Button x:Name="btnSave" Style="{StaticResource PrimaryModalButton}" Content="Zapisz" MinWidth="150" MinHeight="45" Margin="10,0,0,0" Click="btnSave_Click"/>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>

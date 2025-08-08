@@ -1,0 +1,101 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <RootNamespace>SerwisFinal</RootNamespace>
+    <UseWPF>true</UseWPF>
+    <MyType>Wpf</MyType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Assets\action-add.png" />
+    <None Remove="Assets\action-delete.png" />
+    <None Remove="Assets\action-deviceedit.png" />
+    <None Remove="Assets\action-edit.png" />
+    <None Remove="Assets\action-export.png" />
+    <None Remove="Assets\action-import.png" />
+    <None Remove="Assets\action-refresh.png" />
+    <None Remove="Assets\action-search.png" />
+    <None Remove="Assets\CCS.ico" />
+    <None Remove="Assets\devicemenu-inbox.png" />
+    <None Remove="Assets\devicemenu-refresh.png" />
+    <None Remove="Assets\exit-icon-red.png" />
+    <None Remove="Assets\exit-icon-white.png" />
+    <None Remove="Assets\lock.png" />
+    <None Remove="Assets\logo.png" />
+    <None Remove="Assets\menubar-add-order.png" />
+    <None Remove="Assets\menubar-alert-trangle.png" />
+    <None Remove="Assets\menubar-announcements.png" />
+    <None Remove="Assets\menubar-check-status.png" />
+    <None Remove="Assets\menubar-clients.png" />
+    <None Remove="Assets\menubar-dashboard.png" />
+    <None Remove="Assets\menubar-devices.png" />
+    <None Remove="Assets\menubar-inbox.png" />
+    <None Remove="Assets\menubar-logout.png" />
+    <None Remove="Assets\menubar-orders.png" />
+    <None Remove="Assets\menubar-settings.png" />
+    <None Remove="Assets\staticmenu-statistic.png" />
+    <None Remove="Assets\statusmenu-active.png" />
+    <None Remove="Assets\statusmenu-box.png" />
+    <None Remove="Assets\statusmenu-check-circle-lime.png" />
+    <None Remove="Assets\statusmenu-clock.png" />
+    <None Remove="Assets\statusmenu-clock2.png" />
+    <None Remove="Assets\statusmenu-devices.png" />
+    <None Remove="Assets\statusmenu-expertise.png" />
+    <None Remove="Assets\statusmenu-finish.png" />
+    <None Remove="Assets\statusmenu-pay.png" />
+    <None Remove="Assets\statusmenu-send.png" />
+    <None Remove="Assets\unlock.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="8.0.6" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.6">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\action-add.png" />
+    <Resource Include="Assets\action-delete.png" />
+    <Resource Include="Assets\action-deviceedit.png" />
+    <Resource Include="Assets\action-edit.png" />
+    <Resource Include="Assets\action-export.png" />
+    <Resource Include="Assets\action-import.png" />
+    <Resource Include="Assets\action-refresh.png" />
+    <Resource Include="Assets\action-search.png" />
+    <Resource Include="Assets\CCS.ico" />
+    <Resource Include="Assets\devicemenu-inbox.png" />
+    <Resource Include="Assets\devicemenu-refresh.png" />
+    <Resource Include="Assets\exit-icon-red.png" />
+    <Resource Include="Assets\exit-icon-white.png" />
+    <Resource Include="Assets\lock.png" />
+    <Resource Include="Assets\logo.png" />
+    <Resource Include="Assets\menubar-add-order.png" />
+    <Resource Include="Assets\menubar-alert-trangle.png" />
+    <Resource Include="Assets\menubar-announcements.png" />
+    <Resource Include="Assets\menubar-check-status.png" />
+    <Resource Include="Assets\menubar-clients.png" />
+    <Resource Include="Assets\menubar-dashboard.png" />
+    <Resource Include="Assets\menubar-devices.png" />
+    <Resource Include="Assets\menubar-inbox.png" />
+    <Resource Include="Assets\menubar-logout.png" />
+    <Resource Include="Assets\menubar-orders.png" />
+    <Resource Include="Assets\menubar-settings.png" />
+    <Resource Include="Assets\staticmenu-statistic.png" />
+    <Resource Include="Assets\statusmenu-active.png" />
+    <Resource Include="Assets\statusmenu-box.png" />
+    <Resource Include="Assets\statusmenu-check-circle-lime.png" />
+    <Resource Include="Assets\statusmenu-clock.png" />
+    <Resource Include="Assets\statusmenu-clock2.png" />
+    <Resource Include="Assets\statusmenu-devices.png" />
+    <Resource Include="Assets\statusmenu-expertise.png" />
+    <Resource Include="Assets\statusmenu-finish.png" />
+    <Resource Include="Assets\statusmenu-pay.png" />
+    <Resource Include="Assets\statusmenu-send.png" />
+    <Resource Include="Assets\unlock.png" />
+  </ItemGroup>
+  
+</Project>
